@@ -52,6 +52,14 @@ document.querySelector('#copiar').addEventListener('click', async () => {
   }
 });
 
+/* La heladeria se enciende y se apaga */
+const postre = document.querySelector('.postre');
+document.querySelector('#luces').addEventListener('click', (e) => {
+  const noche = postre.classList.toggle('encendida');
+  e.currentTarget.textContent = noche ? 'Back to daylight' : 'Turn on the lights';
+  postre.querySelector('.pastel').href = `img/polo-dulce-${noche ? 'noche' : 'dia'}.webp`;
+});
+
 /* Las seis criaturas entran una a una: seis recortes de la misma imagen */
 function entranCriaturas(figura) {
   const foto = figura.querySelector('img');

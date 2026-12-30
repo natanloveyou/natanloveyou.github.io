@@ -82,6 +82,23 @@ h1 { font-weight: 800; font-size: clamp(4rem, 18vw, 15rem); line-height: .9; let
   .templo .texto { position: absolute; inset: auto 0 0; padding-top: 9rem; padding-bottom: 3rem; background: linear-gradient(#0000, #050000e6 65%); pointer-events: none; }
 }
 
+/* Escenas: una heladeria que se enciende de noche */
+.postre { --cielo: #ffd98a; --letra: #45202a; --acento: #a8194a; position: relative; overflow: hidden; display: grid; align-items: center; padding: clamp(4rem, 8vw, 7rem) var(--margen); background: var(--cielo); color: var(--letra); transition: background-color 700ms ease, color 700ms ease; }
+.postre.encendida { --cielo: #241c4f; --letra: #fff3e2; --acento: #ff9dbb; }
+.cartel h3 { margin: 1.25rem 0 .5rem; font-size: 1.75rem; color: var(--acento); transition: color 700ms ease; }
+.cartel p { max-width: 36ch; }
+.cartel button { margin-top: 1.75rem; background: var(--letra); color: var(--cielo); }
+.cartel button:hover { background: var(--acento); }
+.pastel { position: relative; width: min(100%, 860px); margin: 2rem auto 0; }
+.pastel .noche { position: absolute; inset: 0; opacity: 0; transition: opacity 700ms ease; }
+.encendida .pastel .noche { opacity: 1; }
+.detalles { display: grid; gap: clamp(1rem, 2vw, 1.75rem); margin-top: clamp(2rem, 5vw, 4rem); }
+@media (min-width: 800px) { .detalles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1000px) {
+  .postre { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 2rem; }
+  .pastel { width: min(100%, 88vh); margin-top: 0; }
+  .detalles { grid-column: 1 / -1; }
+}
 /* Modelos */
 .modelos { padding: clamp(4rem, 9vw, 8rem) var(--margen); }
 .rejilla { display: grid; gap: clamp(1rem, 2vw, 1.75rem); margin-top: 2.5rem; }
