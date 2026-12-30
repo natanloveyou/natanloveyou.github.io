@@ -43,6 +43,35 @@ h1 { font-weight: 800; font-size: clamp(4rem, 18vw, 15rem); line-height: .9; let
   h1 { font-size: clamp(7rem, 15vw, 14rem); }
 }
 
+/* Juego: los colores son los de la cueva */
+.juego { position: relative; background: #0a1547; color: #eaf3ff; padding-bottom: clamp(3rem, 7vw, 6rem); }
+.juego video { display: block; width: 100%; height: auto; aspect-ratio: 960 / 564; object-fit: cover; background: #060d30; }
+.juego .texto { padding: 2rem var(--margen) 0; }
+.juego .texto p { max-width: 46ch; margin-top: 1rem; font-size: 1.1875rem; }
+.juego .rejilla { margin: 2.5rem var(--margen) 0; --fondo: #142264; }
+.juego > h3 { margin: clamp(2.5rem, 5vw, 4rem) var(--margen) 1rem; font-size: 1.5rem; }
+.clip { position: relative; display: block; cursor: pointer; overflow: hidden; }
+.play { position: absolute; right: .75rem; bottom: .75rem; padding: .5rem .85rem; background: var(--sol); color: var(--tinta); font-weight: 600; font-size: .9375rem; line-height: 1.2; transition: opacity 200ms ease; }
+.tira { display: flex; gap: clamp(.75rem, 1.5vw, 1.25rem); padding: 0 var(--margen) 1rem; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 var(--margen); scrollbar-color: #5c74d8 #0a1547; }
+.tira li { flex: none; scroll-snap-align: start; }
+.tira img { width: auto; height: clamp(180px, 26vw, 300px); }
+@media (hover: hover) and (pointer: fine) {
+  .rejilla .play { opacity: 0; }
+  .rejilla .clip:hover .play, .rejilla .clip:focus-visible .play { opacity: 1; }
+}
+@media (min-width: 800px) {
+  .juego .ancho { grid-column: span 12; flex-direction: row; align-items: end; }
+  .juego .ancho .clip { flex: 0 0 72%; }
+  .juego .ancho figcaption { padding: 2rem; }
+  .juego .ancho h3 { font-size: 1.75rem; }
+  .juego .medio { grid-column: span 6; }
+}
+@media (min-width: 900px) {
+  .juego .lema video { height: 92vh; }
+  .juego .texto { position: absolute; top: 0; left: 0; right: 0; height: 92vh; display: flex; flex-direction: column; justify-content: end; padding-top: 0; padding-bottom: 3rem; background: linear-gradient(#0000 45%, #0a1547); pointer-events: none; }
+  .lema .play { bottom: 3rem; right: var(--margen); z-index: 1; }
+}
+
 /* Mapas */
 .templo { position: relative; background: #050000; color: #ffe9e2; }
 .templo .texto { padding: 2rem var(--margen) 4rem; }
@@ -92,6 +121,7 @@ button:hover { background: #ffe07a; }
 dialog { margin: auto; padding: 0; border: 0; background: none; max-width: 96vw; max-height: 96vh; }
 dialog::backdrop { background: #02141deb; }
 dialog img { width: auto; max-width: 96vw; max-height: 84vh; }
+dialog video { display: block; width: min(96vw, calc(84vh * 1600 / 942)); height: auto; aspect-ratio: 1600 / 942; background: #000; }
 dialog button { display: block; margin: .75rem auto 4px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media (max-width: 480px) { nav { flex-wrap: nowrap; justify-content: space-between; gap: .75rem; font-size: 1rem; } }

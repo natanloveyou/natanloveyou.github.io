@@ -14,6 +14,34 @@ document.querySelectorAll('.ampliar').forEach((enlace) => {
 });
 visor.addEventListener('click', (e) => { if (e.target !== grande) visor.close(); });
 
+/* Clips: en la página van mudos y en bucle; al pulsarlos se abren con sonido */
+const cine = document.querySelector('#cine');
+const pelicula = cine.querySelector('video');
+const enPagina = document.querySelectorAll('.clip video');
+document.querySelectorAll('.clip').forEach((enlace) => {
+  enlace.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    enPagina.forEach((v) => v.pause());
+    pelicula.src = enlace.href;
+    cine.showModal();
+    pelicula.play().catch(() => {});
+  });
+});
+cine.addEventListener('click', (e) => { if (e.target !== pelicula) cine.close(); });
+cine.addEventListener('close', () => { pelicula.pause(); pelicula.removeAttribute('src'); pelicula.load(); enPagina.forEach(sigue); });
+
+function sigue(v) {
+  if (v.dataset.visible && !calma && !cine.open) v.play().catch(() => {});
+  else v.pause();
+}
+if (innerWidth >= 900) enPagina.forEach((v) => { if (v.dataset.grande) v.src = v.dataset.grande; });
+const mira = new IntersectionObserver((entradas) => entradas.forEach((e) => {
+  e.target.dataset.visible = e.isIntersecting ? '1' : '';
+  sigue(e.target);
+}), { threshold: .3 });
+enPagina.forEach((v) => mira.observe(v));
+
 document.querySelector('#copiar').addEventListener('click', async () => {
   const aviso = document.querySelector('#aviso');
   try {
