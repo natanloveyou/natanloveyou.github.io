@@ -24,7 +24,6 @@ a { color: inherit; }
 .portada { background: var(--mar); overflow: hidden; }
 nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 1.5rem; padding: 1rem var(--margen); }
 nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; }
-nav a:hover { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 2px; }
 .titular { padding: 0 var(--margen); }
 h1 { font-weight: 800; font-size: clamp(4rem, 18vw, 15rem); line-height: .9; letter-spacing: -.05em; margin-left: -.05em; }
 .titular p { max-width: 24ch; margin-top: 1.25rem; font-size: clamp(1.2rem, 2vw, 1.6rem); line-height: 1.35; font-weight: 600; }
@@ -79,11 +78,6 @@ h1 { font-weight: 800; font-size: clamp(4rem, 18vw, 15rem); line-height: .9; let
   .criaturas h3, .katana h3 { font-size: 1.75rem; }
 }
 
-/* Miniaturas */
-.miniaturas { background: #5cc02c; padding: clamp(4rem, 9vw, 8rem) var(--margen); display: grid; gap: 2rem; }
-.miniaturas h3 { margin: 1rem 0 .35rem; }
-@media (min-width: 900px) { .miniaturas { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: end; } .miniaturas h2 { font-size: clamp(1.75rem, 3vw, 3rem); } }
-
 /* Contacto */
 footer { background: var(--tinta); color: var(--nieve); padding: clamp(4rem, 10vw, 9rem) var(--margen); }
 footer h2 { max-width: 16ch; }
@@ -91,7 +85,6 @@ footer p { margin-top: 1rem; }
 .usuario { font: 600 clamp(1.35rem, 4vw, 2.5rem)/1.2 var(--titulo); color: var(--sol); overflow-wrap: anywhere; }
 button { min-height: 48px; padding: .75rem 1.35rem; border: 0; font: 600 1rem/1.2 "Figtree", system-ui, sans-serif; background: var(--sol); color: var(--tinta); cursor: pointer; }
 button:hover { background: #ffe07a; }
-button:active { transform: translateY(1px); }
 #copiar { margin-top: 1.5rem; }
 #aviso { min-height: 1.55em; }
 
@@ -102,3 +95,66 @@ dialog img { width: auto; max-width: 96vw; max-height: 84vh; }
 dialog button { display: block; margin: .75rem auto 4px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media (max-width: 480px) { nav { flex-wrap: nowrap; justify-content: space-between; gap: .75rem; font-size: 1rem; } }
+
+/* ---------- Movimiento ---------- */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+nav a { position: relative; }
+nav a::after { content: ""; position: absolute; inset: auto 0 8px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 200ms var(--ease-out); }
+nav a:focus-visible::after { transform: scaleX(1); }
+@media (hover: hover) and (pointer: fine) { nav a:hover::after { transform: scaleX(1); } }
+button { transition: transform 160ms var(--ease-out), background-color 160ms ease; }
+button:active { transform: scale(.97); }
+
+h1 span { display: block; clip-path: inset(-5% -10% -2% -10%); }
+h1 i { display: inline-block; font-style: normal; }
+.templo { overflow: hidden; }
+.templo .ampliar { overflow: hidden; }
+.templo canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.templo .texto { z-index: 1; position: relative; }
+@media (min-width: 900px) { .templo .texto { position: absolute; } }
+.criaturas .ampliar, .filo .ampliar { position: relative; overflow: hidden; }
+.pera .ampliar, .mascara .ampliar { overflow: hidden; }
+.trozo { position: absolute; inset: 0; background: url(img/criaturas.jpg) 0 0 / 100% 100%; }
+
+/* Aparecer al hacer scroll: solo si hay JavaScript */
+.js .sube { opacity: 0; transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); transition-delay: var(--espera, 0ms); }
+.js .sube.visto { opacity: 1; }
+.js .criaturas:not(.visto) img { opacity: 0; }
+.js .filo .ampliar img { transition: clip-path 1100ms var(--ease-in-out); clip-path: inset(0); }
+
+dialog { transition: opacity 250ms var(--ease-out), transform 250ms var(--ease-out); }
+dialog[open] { opacity: 1; transform: none; }
+@starting-style { dialog[open] { opacity: 0; transform: scale(.96); } }
+
+@keyframes letra { from { transform: translateY(105%) rotate(6deg); } }
+@keyframes aparece { from { opacity: 0; } }
+@keyframes emerge { from { opacity: 0; transform: translateY(70px) scale(.95); } }
+@keyframes flota { to { transform: translateY(-16px); } }
+@keyframes balanceo { from { transform: scale(1.06) rotate(-2.5deg); } to { transform: scale(1.06) rotate(2.5deg); } }
+@keyframes asoma { from { transform: scale(1.02) translateY(5px); } to { transform: scale(1.02) translateY(-5px); } }
+@keyframes acerca { from { transform: scale(1.25); } to { transform: scale(1); } }
+@keyframes brillo { 0%, 45% { transform: translateX(-100%); } 85%, 100% { transform: translateX(100%); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  h1 i { animation: letra 900ms var(--ease-out) backwards; }
+  h1 i:nth-child(2) { animation-delay: 70ms; }
+  h1 i:nth-child(3) { animation-delay: 140ms; }
+  h1 i:nth-child(4) { animation-delay: 210ms; }
+  h1 i:nth-child(5) { animation-delay: 280ms; }
+  .titular p { animation: aparece 700ms 550ms var(--ease-out) backwards; }
+  .portada figure { animation: emerge 1200ms 150ms var(--ease-out) backwards; }
+  .portada img { animation: flota 3.6s ease-in-out infinite alternate; }
+  .js .sube:not(.visto) { transform: translateY(36px); }
+  .js .filo:not(.visto) .ampliar img { clip-path: inset(0 100% 0 0); }
+  .pera img { transform-origin: 50% 90%; animation: balanceo 1.8s ease-in-out infinite alternate; }
+  .mascara img { animation: asoma 2.6s ease-in-out infinite alternate; }
+  .filo .ampliar::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: color-dodge; background: linear-gradient(105deg, #0000 42%, #fff9 50%, #0000 58%); transform: translateX(-100%); animation: brillo 5s var(--ease-in-out) infinite; }
+  .katana .ampliar::after { animation-delay: 1.2s; }
+  @supports (animation-timeline: view()) {
+    .templo img { animation: acerca linear both; animation-timeline: view(); }
+  }
+}
+@media (prefers-reduced-motion: reduce) { dialog { transition: opacity 250ms var(--ease-out); } @starting-style { dialog[open] { transform: none; } } }
