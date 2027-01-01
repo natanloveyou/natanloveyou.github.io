@@ -99,6 +99,32 @@ h1 { font-weight: 800; font-size: clamp(4rem, 18vw, 15rem); line-height: .9; let
   .pastel { width: min(100%, 88vh); margin-top: 0; }
   .detalles { grid-column: 1 / -1; }
 }
+/* Interfaces: la misma tela de cuadros y las mismas puntadas de la muestra */
+.costura {
+  --cuadro: clamp(40px, 5vw, 76px);
+  padding: clamp(4rem, 8vw, 7rem) var(--margen); color: #4d2a3b; border-top: 3px dashed #c8456f;
+  background: #f6dcdf;
+  background-image: repeating-linear-gradient(90deg, #eebcc64d 0 var(--cuadro), #0000 0 calc(var(--cuadro) * 2)), repeating-linear-gradient(#eebcc64d 0 var(--cuadro), #0000 0 calc(var(--cuadro) * 2));
+}
+.costura h3 { margin: 1.25rem 0 .5rem; font-size: 1.75rem; color: #a82f58; }
+.costura .texto p { max-width: 38ch; }
+.costura video { display: block; width: 100%; height: auto; aspect-ratio: 960 / 564; object-fit: cover; background: #f6dcdf; }
+.muestra { margin-top: 2rem; }
+.pantallas { display: grid; gap: clamp(1rem, 2vw, 1.75rem); margin-top: clamp(1rem, 2vw, 1.75rem); }
+.moviles { margin-top: clamp(2.5rem, 6vw, 5rem); }
+.moviles p { max-width: 20ch; font: 600 clamp(1.25rem, 2.2vw, 1.75rem)/1.25 var(--titulo); color: #a82f58; }
+.moviles ul { display: grid; grid-template-columns: repeat(3, minmax(0, 300px)); gap: clamp(.6rem, 2.4vw, 2rem); margin-top: 1.5rem; padding: 0; list-style: none; }
+.moviles .ampliar { overflow: hidden; border: clamp(4px, .7vw, 9px) solid #4d2a3b; border-radius: clamp(14px, 2.4vw, 34px); }
+@media (min-width: 800px) { .pantallas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) {
+  .costura { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); column-gap: clamp(2rem, 4vw, 4rem); align-items: center; }
+  .costura .texto { grid-area: 1 / 2; }
+  .costura h2 { font-size: clamp(2rem, 4.1vw, 3.75rem); }
+  .muestra { grid-area: 1 / 1; margin-top: 0; }
+  .pantallas, .moviles { grid-column: 1 / -1; }
+  .moviles { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: center; column-gap: 2rem; }
+  .moviles ul { margin-top: 0; justify-content: end; }
+}
 /* Modelos */
 .modelos { padding: clamp(4rem, 9vw, 8rem) var(--margen); }
 .rejilla { display: grid; gap: clamp(1rem, 2vw, 1.75rem); margin-top: 2.5rem; }
